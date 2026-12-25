@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>山河笺 · 中唐写作台</title>
+<style>:root{
+ --ink:#242f2b;--weak:#646d64;--muted:#72796e;--line:#e3e3d9;--jade:#225c50;--dark:#17493e;--red:#a34432;--cream:#f7f6ee;--pale:#e5eee7;
+ --serif:"Songti SC","STSong","Noto Serif CJK SC","Source Han Serif SC","SimSun","FangSong",serif;
+ --sans:"Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",system-ui,sans-serif;
+ --side:clamp(226px,18.6vw,284px);--right:clamp(319px,25vw,394px);--head:69px;
+}
+*{box-sizing:border-box}
+body{font:14px/1.65 var(--sans);margin:0;background:#f8f8f3;color:var(--ink);height:100vh;height:100dvh;overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit;min-width:0;outline:none}
+button,select{cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:0;padding:0;line-height:1.5;transition:background .15s,color .15s,border-color .15s}
+button:hover,a:hover{color:var(--red)}
+button:focus-visible,select:focus-visible{outline:2px solid #719a89;outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+svg{flex-shrink:0;vertical-align:middle}
+[hidden]{display:none!important}
+input,textarea,select{border:1px solid #d9ddd2;background:#fffefa;padding:9px 12px;border-radius:6px}
+textarea{resize:vertical}input:focus,textarea:focus,select:focus{border-color:#86a69a}
+select{padding:7px 11px}
+input::placeholder,textarea::placeholder{color:#989c92}
+::selection{background:#c2ddd3;color:#162c26}
+*{scrollbar-width:thin;scrollbar-color:#d2d7ce transparent}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);line-height:1.5}
+h1{font-size:29px;letter-spacing:.06em}h2{font-size:23px}h3{font-size:17px;margin:16px 0 3px}
+small,.fine,.subtle{font:12px/1.7 var(--sans);color:var(--muted)}
+a,.link,.textbtn{color:var(--jade);text-decoration:none}
+.link,.textbtn{font-size:13px}.link{gap:2px}
+.textbtn{width:100%;padding:17px}
+.risk,.rust,.danger{color:var(--red)!important}
+.grow{flex:1}.cut{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.primary,.stroke,.danger{padding:8px 14px;font-size:13px;border-radius:6px;white-space:nowrap;border:1px solid #d1d8ce}
+.primary{background:var(--jade);color:white;border-color:var(--jade)}.primary:hover{background:var(--dark);color:#fff}
+.stroke:hover,.icon:hover,.textbtn:hover,.danger:hover{background:#efefe6}
+.danger{border-color:#e3c7bf}
+.icon{width:31px;height:31px;border-radius:5px;color:var(--weak);flex:none}
+.mobile{display:none!important}
+#top,.brand,nav,.tools,.bar,.sub,.meta,.bottom,.trail,.railtitle,.tags,.modalTools,.modalHead,.actions,.pagehead,.filters,#filters,.rowTop{display:flex;align-items:center}
+#top{height:var(--head);background:#fffefa;border-bottom:1px solid var(--line);padding-right:25px}
+.brand{gap:11px;width:var(--side);padding-left:25px;flex:none}
+.brand b{font:700 25px var(--serif);letter-spacing:3px;color:#1b3932}
+nav{gap:clamp(13px,2.2vw,44px);height:100%;margin-left:22px}
+nav button,.tabs button{height:100%;color:#58615b;position:relative;white-space:nowrap;font-size:14px}
+.selected{color:var(--dark)!important;font-weight:600}
+.selected:after{content:"";position:absolute;bottom:0;height:3px;background:var(--jade);left:0;right:0;border-radius:4px 4px 0 0}
+.tools{gap:12px;margin-left:auto}
+.searchbar{color:var(--weak);font-size:13px;background:#f3f4ee;border:1px solid #eeefe6;border-radius:7px;padding:7px 9px;width:clamp(126px,12vw,186px);justify-content:start}
+kbd{display:inline-block;margin-left:auto;color:#808376;border:1px solid #dddfd6;font:11px/18px var(--sans);padding:0 4px;border-radius:4px}
+#main{height:calc(100% - var(--head));overflow:auto}
+.workdesk{height:100%;display:grid;grid-template-columns:var(--side) minmax(0,1fr) var(--right)}
+#left,#paper,#right,.draft{min-height:0;display:flex;flex-direction:column}
+#left{background:#f4f4eb;border-right:1px solid var(--line);padding:21px 15px 0}
+.bookbanner{display:block;position:relative;width:100%;overflow:hidden;height:clamp(125px,10vw,168px);flex:none;border-radius:8px;box-shadow:inset 0 0 0 1px #b7c3b5;text-align:left;color:#183e34}
+.bookbanner svg{display:block}.bookbanner:hover{filter:brightness(1.02);color:var(--dark)}
+.bookinfo{position:absolute;left:8%;top:12%;right:10%}
+.bookinfo small{display:inline-flex;align-items:center;gap:4px;color:#435c4c;font-size:11px}
+.bookinfo b{font:700 24px/1.42 var(--serif);letter-spacing:1.5px;display:block;text-shadow:0 1px 6px #efeede;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.railtitle,.sub{gap:8px}
+.railtitle{margin:21px 5px 10px 10px}
+.railtitle small{padding:0 6px;line-height:18px;background:#e5e8dc;border-radius:5px}
+.chapters{overflow:auto;min-height:80px}
+.chapter{width:100%;padding:13px 12px;color:#4a514b;gap:12px;justify-content:flex-start;border-radius:6px;margin-bottom:3px}
+.num{font:13px Georgia,serif;letter-spacing:.4px;color:#91988c}.chapter:hover{background:#eaede4}
+.chapter.active{background:#dce8df;color:var(--dark);font-weight:600}
+.chapter.active .num{color:var(--jade)}
+.dot{width:6px;height:6px;margin-left:auto;border-radius:50%;border:1px solid #a2aca0;flex:none}.d草稿{border:0;background:#c28b54}.d定稿{border:0;background:var(--jade)}
+.addchapter{margin:12px 0 18px;border:1px dashed #c7cfc0;color:var(--jade);padding:10px;border-radius:6px;font-size:13px}
+.addchapter:hover{background:#ebefe6}
+.bookstats{margin-top:auto;border-top:1px solid #dcdfd3;display:flex;justify-content:space-around;gap:14px;padding:21px 0;color:#787f76;font-size:12px}
+.shelf{margin-top:auto}.shelf+.bookstats{margin-top:0}.bookstats b{display:block;color:#34493f;font:20px/1.7 Georgia,serif}
+@media(max-height:610px){.bookbanner{height:95px}.bookstats{display:none}.railtitle{margin-top:8px}.addchapter{margin:6px 0}.shelf .textbtn{padding:8px}}
+#paper{background:#fffefa;position:relative}
+.bar{height:59px;flex:none;border-bottom:1px solid var(--line);padding:0 26px;gap:6px}
+.trail{color:#656f65;gap:10px;font-size:13px;min-width:0}.trail span{color:#b0b6ab}.trail button{white-space:nowrap}
+.trail .cut{max-width:140px;display:block}.marked.enabled{background:#eaf0ea;color:var(--jade)}
+.draft{flex:1;margin:0 auto;width:100%;max-width:920px;padding:clamp(26px,4vh,54px) clamp(30px,4vw,84px) 0}
+#title{border:none;background:none;font:700 32px/1.45 var(--serif);letter-spacing:.05em;color:#1f302b;width:100%;padding:0}
+.meta{flex-wrap:wrap;gap:12px;font-size:12px;color:#747f74;margin:11px 0 18px;padding-bottom:21px;border-bottom:1px solid #ecece3}
+.date{font-size:12px;color:var(--jade);gap:5px}
+#status{border:0;padding:3px 4px;background:#f3eee1;color:#886139;border-radius:4px}
+#saved{margin-left:auto;font-size:11px;display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+#editor{position:relative;flex:1;min-height:0}
+#body,.layer{position:absolute;inset:0;resize:none;margin:0;background:none;width:100%;height:100%;border:0;padding:4px 8px 56px 0;border-radius:0;font:var(--size)/1.99 var(--serif);letter-spacing:.025em;white-space:pre-wrap;overflow-wrap:anywhere;word-break:normal;line-break:auto;overflow:auto;overflow-x:hidden;scrollbar-gutter:stable;tab-size:4}
+#body{color:#2b302d;caret-color:var(--red)}
+.layer{pointer-events:none;color:transparent;scrollbar-color:transparent transparent}
+mark{color:transparent;background:linear-gradient(transparent 78%,var(--tint) 78%)}
+.place{--tone:#985038;--tint:#ecc8ad;--faint:#f6e9de}
+.person{--tone:#255f51;--tint:#b5dac9;--faint:#e4f0e9}
+.bottom{gap:16px;font-size:12px;color:var(--weak);border-top:1px solid var(--line);min-height:53px;flex:none}
+#right{background:#fafaf5;border-left:1px solid var(--line)}
+.tabs{gap:26px;padding:0 23px}.tabs button{font-size:14px}#warnCount{color:var(--red);font-size:12px}
+#context{flex:1;overflow:auto;padding:0 23px 28px}
+.sub{margin:22px 0 12px;min-height:23px}
+.sub b{font-size:14px;letter-spacing:.5px}.sub .icon,.sub .link{margin-left:auto;height:22px}.sub .icon{width:22px}
+.tagrow{display:flex;gap:14px;align-items:baseline;margin-top:12px}
+.tagrow>span{color:var(--weak);font-size:12px;flex:none}
+.tags{gap:7px;flex-wrap:wrap}
+.tag{background:var(--faint);color:var(--tone);font-size:13px;gap:4px;padding:4px 10px;border-radius:5px;max-width:100%;overflow-wrap:anywhere}
+.tag:hover{box-shadow:inset 0 0 0 1px var(--tone);color:var(--tone)}
+sup{font-size:10px;opacity:.8}
+.maphead{border-top:1px solid var(--line);padding-top:20px}
+.chart{position:relative;aspect-ratio:800/520;width:100%;border-radius:9px;overflow:hidden;background:#eeeddc;isolation:isolate;border:1px solid #d7d7c3;container-type:inline-size}
+.geography{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+.point{position:absolute;transform:translate(-50%,-50%);background:#536452;width:9px;height:9px;border-radius:50%;border:1.5px solid #fff9e5;box-shadow:0 0 0 1px #72856e;overflow:visible}
+.point span{font:600 clamp(11px,2cqw,16px)/1.5 var(--serif);white-space:nowrap;position:absolute;bottom:130%;color:#374c3f;text-shadow:1px 1px 2px #fff9db,-1px -1px 1px #faf5e0}
+.point.below span{bottom:auto;top:135%}
+.point.mentioned{background:#086242;box-shadow:0 0 0 4px #3b856440}
+.point.current,.point:hover{background:var(--red);box-shadow:0 0 0 4px #b5533438;z-index:3}
+.point.current span,.point:hover span{background:var(--red);border-radius:3px;color:white;text-shadow:none;padding:0 6px;bottom:calc(100% + 4px);top:auto}
+.mini .point{width:7px;height:7px;border-width:1px}
+.mini .point span{font-size:12px}
+.picker{cursor:crosshair}.picker .point{pointer-events:none}
+#cross{position:absolute;width:14px;height:14px;transform:translate(-50%,-50%);border:3px solid white;background:var(--red);border-radius:50%;box-shadow:0 1px 8px #462f22;pointer-events:none}
+.srow,.card,.ref{width:100%;display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left;padding:14px 0 16px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.srow b,.card b{font:700 17px/1.5 var(--serif)}
+.rowTop{font-size:12px;color:var(--red);gap:8px}
+.rowTop small{color:var(--muted)}.rowTop svg:last-child{margin-left:auto;color:var(--jade)}
+.preview{font-size:13px;color:#666f66;line-height:1.85;display:-webkit-box;overflow:hidden;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+#context .sub+.srow{padding-top:2px}
+#note{width:100%;line-height:2;min-height:190px}
+.alert,#problem{display:flex;gap:10px;background:#fbf0e2;color:#86462f;border-radius:6px;margin:8px 0;padding:12px;font-size:13px;text-align:left}
+#problem{margin:0;border-radius:0}
+#targetWord{color:#742f19;background:#f8d39c;outline:2px solid #f8d39c}
+.ref span{line-height:1.9}
+dialog .modalBody{flex:auto}
+.mini .point.current span{font-size:12px}
+.focus #left,.focus #right,.focus #top{display:none}.focus .workdesk{display:block}.focus #main,.focus #paper{height:100%}.focus #paper{max-width:1000px;margin:auto}
+
+.library{max-width:1400px;margin:auto;padding:32px 5% 70px}
+.pagehead{gap:10px}.pagehead small{display:block;margin-bottom:5px;overflow-wrap:anywhere}
+.filters{gap:10px;margin:22px 0 12px;background:#fffefa;border:1px solid var(--line);border-radius:9px;padding:9px 14px}
+.filters input{background:none;border:none;flex:1;padding-left:0}
+#filters{gap:5px;flex-wrap:wrap}#filters button{padding:6px 12px;font-size:13px;border-radius:5px;white-space:nowrap}
+#filters select{font-size:13px;border:none}
+.chosen{color:var(--dark);background:var(--pale)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(292px,100%),1fr));gap:16px}
+.cards>button,.timeline .srow{padding:21px;justify-content:flex-start;border:1px solid var(--line);background:#fffefa;border-radius:8px;gap:11px}
+.cards>button:hover,.timeline .srow:hover{border-color:#94aba0}
+.cards b{font-size:20px}.cards .preview{-webkit-line-clamp:3}
+.timeline{display:grid;grid-template-columns:185px 1fr;position:relative;padding:0;max-width:1000px}
+.timeline>div:first-child{border-right:1px solid #b1c3b4;padding-top:16px;position:relative;color:var(--jade)}
+.timeline>div:first-child:after{content:"";position:absolute;top:22px;right:-5px;width:9px;height:9px;background:#6e9585;border-radius:50%}
+.timeline.now>div:first-child:after{background:var(--red);box-shadow:0 0 0 5px #b5533422}
+.timeline b{font-size:17px}.timeline small{display:block}
+.timeline>div+div{padding:0 0 30px 28px}.timeline .srow{margin-bottom:9px}
+.timeline .preview{display:block}
+.atlas{display:grid;grid-template-columns:minmax(0,1fr) 31%;gap:26px;margin-top:20px}
+.atlasSide{max-height:calc(100dvh - 264px);overflow:auto;background:#fffefa;padding:20px;border-radius:8px;border:1px solid var(--line)}
+.atlasSide p{color:var(--weak);margin-top:5px;line-height:1.95}
+.geoframe{max-height:min(60vh,54vw);overflow:auto;border-radius:9px}
+#surface{min-width:540px}.atlas .bottom{border:0;gap:7px;margin:5px 0}
+dialog{color:var(--ink);width:min(550px,94%);max-height:90vh;max-height:90dvh;padding:0;background:#fffefa;border:1px solid #e3e2d8;border-radius:13px;box-shadow:0 26px 72px #0c1c1933;overflow:hidden}
+dialog::backdrop{background:rgba(21,40,35,.36);backdrop-filter:blur(2px)}
+dialog[open],#form{display:flex;flex-direction:column;min-height:0}
+.modalHead{border-bottom:1px solid var(--line);padding:17px 22px;gap:8px}
+.modalHead h2{font-size:21px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.modalHead button:last-child{margin-left:auto}
+.modalBody{overflow:auto;padding:21px 24px 26px;overflow-wrap:anywhere;min-height:0}
+.modalTools,.actions{gap:8px;flex-wrap:wrap}
+.actions{border-top:1px solid var(--line);padding:15px 24px;justify-content:flex-end}
+.fine{margin:10px 0 17px;line-height:1.9}
+.prose,blockquote{white-space:pre-wrap;line-height:2.05;font-size:15px;margin:10px 0 19px}
+.inline{padding:0;line-height:inherit;display:inline;color:var(--tone);box-shadow:inset 0 -5px var(--tint)}
+blockquote,.tip{border-left:3px solid var(--jade);background:#eff4ec;padding:15px 18px}
+blockquote{font:18px/1.8 var(--serif)}blockquote small{display:block;margin-top:6px}
+.tip{border-color:#c5a275;background:#f7f1e6;color:#685539;font-size:13px}
+.tip b{display:block;margin-bottom:4px}
+.label{font-size:13px;color:var(--weak);margin:20px 0 0}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{min-width:0;display:flex;flex-direction:column;gap:6px;margin:0 0 15px}
+.field span{font-size:13px;color:var(--weak)}
+.field textarea{min-height:105px}
+textarea.long{height:200px}
+hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+.pickbook{display:flex;width:100%;gap:13px;padding:15px 0;border-top:1px solid var(--line);text-align:left}
+.pickbook small{margin-left:auto;white-space:nowrap}.pickbook b{font:700 17px var(--serif);overflow-wrap:anywhere}.pickbook:last-of-type{margin-bottom:12px}
+.global{width:100%;margin-bottom:18px}
+#toast{position:fixed;bottom:32px;left:50%;transform:translate(-50%,18px);pointer-events:none;opacity:0;background:#21473e;color:white;padding:12px 22px;border-radius:8px;transition:.25s;z-index:10;font-size:13px}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.empty{display:block;color:var(--muted);padding:25px 14px;text-align:center;background:#f1f2eb;border-radius:8px}
+@media(max-width:1170px){
+ :root{--side:206px;--right:286px}
+ #left{padding:16px 12px 0}.brand{padding-left:18px}.bookinfo b{font-size:21px}
+ #context{padding:0 17px 20px}.tabs{gap:19px}.bar{padding:0 16px}
+ .draft{padding:25px 26px 0}.meta{gap:7px}.trail .cut{max-width:96px}
+ .tools{gap:8px}.searchbar{width:auto;background:none;border:none}.searchbar span,kbd{display:none}nav{margin-left:14px}
+ #top{padding-right:15px}
+}
+@media(max-width:970px){
+ .workdesk{grid-template-columns:var(--side) minmax(0,1fr)}
+ #right{position:fixed;right:0;top:var(--head);bottom:0;z-index:3;width:min(370px,99vw);box-shadow:-14px 6px 24px #263c3617;display:none}
+ #right.open{display:flex}.tabs .mobile{margin-left:auto}.mobile{display:inline-flex!important}
+ .focus .mobile{display:none!important}
+ .brand{width:auto;margin-right:14px}.brand b{font-size:21px}
+ .atlas{grid-template-columns:1fr}.atlasSide{max-height:none}
+ .tools .stroke span{display:none}
+ .filters{flex-wrap:wrap}.filters input{min-width:180px}
+}
+@media(max-width:750px){
+ :root{--head:99px}#top{height:var(--head);display:grid;grid-template-columns:1fr auto;grid-template-rows:55px 44px;padding:0 12px}
+ nav{grid-row:2;grid-column:1/3;margin:0;gap:0;justify-content:space-around}nav button{gap:4px;font-size:13px}nav svg{width:15px}
+ .brand{padding:0;gap:7px}.brand svg{width:28px}.brand b{font-size:20px}.tools .stroke{padding:6px 9px}
+ #left{display:none}.workdesk{grid-template-columns:1fr}.bar{height:48px;padding:0 13px;gap:3px}.tabs{gap:21px}
+ .draft{padding:19px 20px 0}.trail{gap:6px;font-size:12px}.trail .cut{max-width:75px}
+ #title{font-size:26px}.meta{padding-bottom:11px;margin:7px 0 10px;gap:8px}#saved{margin:0 0 0 auto}
+ .bottom{gap:13px}.bottom .subtle{display:none}.library{padding:20px 15px 40px}
+ .pagehead{flex-wrap:wrap;gap:8px}.pagehead .tools{flex-wrap:wrap}
+ .pagehead .tools button{font-size:12px;padding:7px}
+ .filters{margin-top:13px;padding:6px 9px}.filters input{min-width:80%}
+ #filters button,#filters select{font-size:12px;padding:6px}
+ .timeline{grid-template-columns:1fr}.timeline>div:first-child{border:none}.timeline>div:first-child:after{display:none}.timeline>div+div{padding:8px 0}
+ h1{font-size:24px}.modalBody{padding:17px}.pair{gap:8px}
+ .modalHead{padding:12px 15px}.modalHead h2{font-size:19px}
+ .modalTools button{font-size:12px}.bookbanner{height:110px}
+ .atlas .bottom small{max-width:47%}.geoframe{max-height:63vh}
+ #toast{width:85%;text-align:center}
+}
+@media(max-width:385px){nav svg{display:none}.trail .cut{max-width:58px}.bar .icon{width:27px}.meta{gap:5px}.meta,.date{font-size:11px}.draft{padding-left:13px;padding-right:13px}}</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="main"></main>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<input hidden id="restore" type="file" accept=".json,application/json">
+<input hidden id="txt" type="file" accept=".txt,.md,text/plain,text/markdown">
+<script>
+'use strict';
+/* 史料索引均用传统月序。人物与事件按稳定 ID 关联，地图为关中局部示意。 */
+const Sources = (() => {
+  const people = [
+    ['dz','唐德宗','德宗 李适 李適','唐朝皇帝。泾原军变后出奔奉天，兴元元年再往梁州，七月回长安。'],
+    ['yl','姚令言','','泾原节度使。率军入京，在长乐阪劝阻未果，后参与拥立朱泚。',78406],
+    ['zc','朱泚','','曾任泾原节度使。兵变后在长安被拥立，后出兵围奉天。',78406],
+    ['dx','段秀实','段秀實','时任司农卿。伪符追回袭奉天的军队，又以象笏击朱泚，遇害。',78310],
+    ['jy','姜公辅','姜公輔','翰林学士。德宗出奔时曾叩马，请带走朱泚以免留下祸患。'],
+    ['hj','浑瑊','渾瑊','奉天守将。参与守城、收复咸阳和讨平河中。'],
+    ['lh','李怀光','李懷光','朔方将领。解奉天围后驻兵咸阳，兴元元年反叛，退据河中。',78508],
+    ['ls','李晟','','唐将。在东渭桥整军备战，兴元元年五月率军收复长安。'],
+    ['lz','陆贽','陸贄','随驾文臣。以奏议论失政、用人、赏罚和战后安抚。'],
+    ['lq','卢杞','盧杞','宰相。李怀光要求问责，建中四年十二月被贬。'],
+    ['hmy','韩旻','韓旻','泾原兵马使。曾受朱泚之命领兵袭奉天，在路上被伪符召回。'],
+    ['qx','岐灵岳','岐靈岳','参与段秀实的密谋，受命伪作姚令言的军符。'],
+    ['wz','王绍','王紹','盐铁判官。兴元元年五月将江淮的丝帛送至行在。'],
+    ['hh','韩滉','韓滉','在江南组织物资输送，曾派何士干携绫罗赴行在。'],
+    ['zz','张韶','張韶','朔方军使者。以蜡丸藏表，冒险将援军的消息送入奉天。'],
+    ['lc','李楚琳','','凤翔后营将。兵变后杀张镒，转附朱泚。'],
+    ['zy','张镒','張鎰','凤翔节度使。拟迎驾时遭军变被杀。',78310],
+    ['xf','萧复','蕭復','时任户部尚书，劝德宗暂缓前往凤翔。'],
+    ['sk','尚可孤','','神策兵马使。自武关入援，取蓝田，后参与收复京师。'],
+    ['ly','骆元光','駱元光','镇国军将领。率潼关兵夺回华州，后参与收复长安和围攻河中。'],
+    ['ms','马燧','馬燧','唐将。贞元元年与浑瑊等合兵，亲赴长春宫劝降。'],
+    ['lslie','李希烈','','淮西方面的军事首领。围襄城，朝廷征调诸道兵救援。'],
+    ['hy','韩游瑰','韓游瑰 韓遊瓌 韩游瓌','朔方将领。曾将李怀光的来信密奏德宗，后参与进军河中。'],
+    ['zs','赵升鸾','趙升鸞','受命入奉天作内应，却向浑瑊告知密谋。'],
+    ['xt','徐庭光','','李怀光部将，守长春宫，最终向马燧开门投降。']
+  ].map(([id,name,aliases,desc,end])=>({id,name,aliases,desc,end,kind:'人',origin:'史料'}));
+
+  // x / y 为相对图面位置，与经纬度、里程无关。
+  const places = [
+    ['ca','长安','長安 京城 京师 京師','唐都。此处“京师”仅按本书中唐语境关联。',47,52],
+    ['ft','奉天','奉天县 奉天縣','长安西北，今陕西乾县一带。德宗出奔后的行在。',29,30],
+    ['xy','咸阳','咸陽','长安西北、渭水之滨。德宗出奔经此，后为李怀光驻兵地。',39,44],
+    ['jyx','泾阳','涇陽','奉天以东，李怀光西援时的行军节点。',48,32],
+    ['hz','河中','河中府 蒲坂 蒲阪','约今山西永济一带。府、城与旧地名在本图共用一个示意点。',83,23],
+    ['tg','潼关','潼關','关中东部门户，近黄河转折处。',86,46],
+    ['fx','凤翔','鳳翔','关中西部军镇。德宗一度欲由奉天转往此处。',12,42],
+    ['lzhou','梁州','汉中 漢中 兴元府 興元府','秦岭以南，今汉中一带。兴元元年六月改称兴元府。',21,84],
+    ['dwei','东渭桥','東渭橋','长安东北的渭水渡桥一带，李晟驻军处。',56,44],
+    ['hw','华州','華州','渭水南岸，潼关以西。骆元光据此阻截东出之军。',72,47],
+    ['lt','蓝田','藍田','长安东南，武关方向入京的要地。',59,60],
+    ['pc','蒲城','','在泾阳以东。李怀光曾由此向泾阳进兵。注意与蒲坂区分。',66,24],
+    ['jz','泾州','涇州','今甘肃泾川一带，泾河上游。朱泚西逃时在这里被拒。',18,13],
+    ['tz','同州','','河中以西，约今陕西大荔一带。',75,34],
+    ['wg','武关','武關','秦岭东南的通道，经蓝田方向可入关中。',78,77],
+    ['cg','城固','','汉中盆地，梁州以东。德宗南行曾抵此处。',35,82]
+  ].map(([id,name,aliases,desc,x,y])=>({id,name,aliases,desc,x,y,kind:'地',origin:'史料'}));
+  const events = [
+    [78301,228,'清水会盟','张镒与吐蕃方面在清水会盟。','zy fx','卷首正月条。此处凤翔为张镒的军镇，并非会盟地点。'],
+    [78304,228,'京师募禁兵','朝廷募兵讨李希烈，部分官员子弟被要求自备资装从军，贫家难以负担。','ca lslie','同一纸征令，落在富户和寒门身上的分量不同。'],
+    [78310,228,'泾原军至长安','为援救襄城，姚令言率五千军士抵京。天冷又下雨，有人带着子弟来，原以为能得赏赐寄给家人。','ca yl lslie','写兵变前夜时，可以从等赏的家人落笔。','軍士冒雨，寒甚'],
+    [78310,228,'泾原兵变','次日行军至浐水，犒食粗劣，士卒哗变返城。姚令言在长乐阪拦阻未成，乱兵逼近通化门。','ca yl dz jy','先分清行军至浐水、折返、入城三个阶段。','眾怒，蹴而覆之'],
+    [78310,228,'德宗夜走咸阳','宫中仓促召集禁兵，未能挡住乱军。德宗自苑北门出走，夜至咸阳，群臣一时不知车驾所向。','ca xy dz jy lq','消息传递有延迟，城里的小吏未必知道皇帝去了哪里。','夜至咸陽，飯數匕而過'],
+    [78310,228,'朱泚入宫','乱兵进入宫中，府库遭劫。居民相约自守，姚令言等派人迎来朱泚，朱泚夜半入宫。','ca yl zc','同一夜里，有人搬运财货，有人守住坊门。'],
+    [78310,228,'车驾驻奉天','德宗由咸阳往奉天。县中官吏震动，文武大臣陆续赶到，浑瑊抵达后人心稍定。','xy ft dz hj','行在仓促设立，县衙如何安置随驾者？'],
+    [78310,228,'段秀实倒用司农印','韩旻奉命袭奉天。段秀实令岐灵岳伪作召回军符，因未取得姚令言的印，倒用司农印盖符。其后会议上以笏击朱泚，遇害。','ca ft dx qx yl hmy zc','一张军符、两枚印、一个送信人，分别掌握多少内情？'],
+    [78310,228,'凤翔军变','德宗原有意前往凤翔，萧复力劝稍缓。李楚琳在凤翔起兵，张镒被杀，德宗遂打消此意。','fx ft dz zy lc xf','留意朝廷获得兵变消息与变故实际发生的先后。'],
+    [78311,229,'各路援兵入关','尚可孤自武关入援，取蓝田。骆元光从潼关出兵夺回华州，朱泚军东进受阻。','wg lt tg hw sk ly zc','分辨两支援军的方向，避免将其合写为同一路。'],
+    [78311,229,'奉天围城','朱泚急攻奉天，命造大型云梯。浑瑊等判断云梯过重，主张掘地蓄火。','ft hj zc dz','城头看得见云梯，未必看得见地下准备。'],
+    [78311,229,'蜡丸传书与奉天解围','李怀光经蒲城向泾阳进军。张韶带表入围城，带来援军消息。李怀光在澧泉击败朱泚军，朱泚退回长安。','pc jyx ft ca lh zz zc dz','使者到城、消息传开、围军真正撤去是三个时刻。','藏表於蠟丸'],
+    [78312,229,'卢杞等被贬','解围之后李怀光停兵，又多次上表指斥卢杞等人。德宗将卢杞等贬官。','lh lq dz','可以对读十一月解围后的朝臣议论。'],
+    [78401,229,'兴元改元','正月朔日，德宗下赦书改元。诏书追叙失政，表示悔过。','dz ft','留意公文的落款年号和传到各地的时间差。','春，正月，癸酉朔，赦天下，改元'],
+    [78402,230,'李怀光反，车驾南行','李怀光与朱泚相通。赵升鸾向浑瑊告知内应之谋，德宗仓促离开奉天，往梁州方向转移。','ft lzhou lh hj zs dz zc hy','奉天解围时的功臣，此时已成新的威胁。','上已出城西'],
+    [78402,230,'李晟整军东渭桥','李晟主张留兵收复京城，在东渭桥一带修整城防和兵甲，并筹措军粮。','dwei ls ca lh','留意军粮库存与能马上调到手的数量之间的差别。','乃治城隍，繕甲兵'],
+    [78403,230,'李怀光东走河中','部下离散，李怀光焚营东去，经泾阳一带退入河中，另遣部将在同州筑垒未成。','lh ls xy jyx hz tz','本条按卷内三月段排列，未给每一处行程指定日子。'],
+    [78403,230,'车驾途经城固','德宗车驾到城固，唐安公主去世。到汉中后，朝廷还要处理凤翔军镇的去留。','dz cg lzhou lz fx','沿途见闻与抵达后的奏疏可以分开写。','庚寅，車駕至城固'],
+    [78405,231,'江淮绢帛送抵行在','王绍将江淮丝帛送到，德宗命先分给将士。韩滉也张罗派人向行在运送绫罗。','wz hh dz lzhou','送物资的人家中，谁来照管薪米？'],
+    [78405,231,'李晟收复长安','李晟等自苑墙方向攻入，朱泚和姚令言西逃。李晟下令军中暂禁通家信，安抚百姓。浑瑊等同日克咸阳。','ca xy ls hj zc yl ly sk','家在城内的军士与家属近在咫尺，却不能立刻报平安。','五日內無得通家信'],
+    [78406,231,'朱泚败亡','朱泚至泾州被拒，姚令言被杀。朱泚北走，最终在彭原西城屯被部下所杀。','jz zc yl hmy','泾州是逃亡途中的节点，不能直接写成朱泚身死之处。'],
+    [78406,231,'梁州更名','朝廷下诏改梁州为兴元府。','lzhou dz','旧文书仍可能沿用旧称，人物说话和官文称谓可有差别。','詔改梁州為興元府'],
+    [78407,231,'德宗还京','车驾经凤翔回到长安。李晟等迎驾，浑瑊等扈从。','fx ca dz ls hj ly hy','五月克城与七月还都是两件事。'],
+    [78410,231,'为朔方军另储冬衣','朝廷将李怀光部下将士的冬衣与赏钱另行贮存，待道路畅通后再给发。','dz lh','衣物已经入库，与士兵已经领到不可混为一谈。'],
+    [78504,231,'围长春宫','马燧、浑瑊在长春宫以南击败李怀光部，进而围城，叛军将领陆续来降。','ms hj lh hz','这里的长春宫属于河中战事，切勿混同长安宫城。'],
+    [78508,232,'马燧劝降徐庭光','马燧亲自前往长春宫劝降。唐军进逼河中，徐庭光最终向马燧开城。','ms hj hy xt hz ly','徐庭光不愿降于骆元光，受降者的身份牵动战局。'],
+    [78508,232,'河中平定','河中军士互相惊动，军号改换。李怀光自尽。战后陆贽劝德宗避免立刻再兴大兵。','lh ms hz lz dz','城中的军号是识别局势变化的线索。','須臾，軍中皆易其號為「太平」字']
+  ].map(([date,vol,title,body,ids,hint,quote=''],i)=>({id:'s'+(i+1),date,vol,title,body,ids:ids.split(' '),hint,quote}));
+  return {people,places,events};
+})();
+const Desk = (() => {
+  const id=()=>Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10);
+  const cn=n=>n<10?'零一二三四五六七八九'[n]:n<20?'十'+(n%10?cn(n%10):''):n<100?cn(Math.floor(n/10))+'十'+(n%10?cn(n%10):''):String(n);
+  const era=y=>y>=780&&y<=783?'建中'+(y===780?'元':cn(y-779))+'年':y===784?'兴元元年':y>=785&&y<=805?'贞元'+(y===785?'元':cn(y-784))+'年':'';
+  const when=d=>d?(era(Math.floor(d/100))||Math.floor(d/100)+'年')+(d%100===1?'正':cn(d%100))+'月':'未定年月';
+  const count=t=>Array.from(t.replace(/\s/g,'')).length;
+  function chapter(date=78310,title='',body=''){
+    return {id:id(),title,body,date,note:'',pins:[],status:'草稿'};
+  }
+  function book(title){
+    const ch=chapter();return {id:id(),title,active:ch.id,chapters:[ch],terms:[],sources:[]};
+  }
+  function example(){
+    const b=book('长安夜雨');b.demo=true;
+    b.terms=[{id:'du',kind:'人',name:'杜衡',aliases:'',origin:'虚构',desc:'示例主人公，长安一名替人写家书的书手。阿兄在泾原军中。'}];
+    const c=chapter(78310,'雨打通化门',[
+      '　　雨落到第三日，长安城东的纸，贵了一倍。',
+      '　　杜衡把最后一张白麻纸裁成两半，一半压在砚下，另一半铺在膝上。对面那军汉伸出两根指头，往纸上一按，便留下两点洇开的水痕。',
+      '　　“替我写，钱收到了。”',
+      '　　“多少？”',
+      '　　军汉愣了一下，低头去摸腰间的布袋。袋里瘪瘪的，只在底下凸起一个小角，像是枚没舍得花的旧钱。',
+      '　　“你写收到了就是。我娘不识数。”',
+      '　　杜衡蘸了墨。昨夜他就听说，姚令言领着五千人进了京。军里有人带了儿子来，有人把弟弟也带上，都等着领赏，好捎回家里去。',
+      '　　“郎君，”军汉忽然问，“你写一封信，要几个钱？”',
+      '　　话音未落，通化门那头先响了一声鼓。',
+      '　　杜衡的笔尖停在纸上。隔着雨幕，他看见方才还在往东走的旗，一面接一面地转了回来。'
+    ].join('\n\n'));
+    c.note='虚构线索：军汉寄给母亲的信。核对返城次序，杜衡此时还不该知道车驾去了奉天。';
+    c.pins=['s3','s4'];b.chapters=[c];b.active=c.id;
+    const c2=chapter(78310,'夜出咸阳','　　到了咸阳，杜衡才知道，先他一步过桥的，竟是天子。');
+    c2.note='构思：谁在夜里认出了车驾？不要直接替人物补全朝廷的消息。';c2.pins=['s5'];
+    const c3=chapter(78311,'蜡丸书');c3.status='构思';c3.pins=['s12'];c3.note='写张韶入奉天时，从守堞士卒的视角展开。';
+    const c4=chapter(78405,'五日无书');c4.status='构思';c4.pins=['s20'];c4.note='收复长安后，借军中暂禁家信呼应第一章。';
+    b.chapters.push(c2,c3,c4);return b;
+  }
+  const variants={'長':'长','陽':'阳','東':'东','關':'关','鳳':'凤','涇':'泾','華':'华','橋':'桥','晉':'晋','韓':'韩','趙':'赵','鄭':'郑','張':'张','陸':'陆','懷':'怀','軍':'军','顏':'颜','漢':'汉','寧':'宁','國':'国','賈':'贾','臺':'台','貞':'贞','襲':'袭','啟':'启','紹':'绍','師':'师','興':'兴','贄':'贽','渾':'浑','龍':'龙','復':'复','鳴':'鸣','馬':'马','駱':'骆','盧':'卢','傳':'传','縣':'县','藍':'蓝','實':'实','靈':'灵','兩':'两','葉':'叶','飛':'飞','門':'门','時':'时','劉':'刘','吳':'吴','諸':'诸','寶':'宝','謝':'谢','雲':'云','楊':'杨','馮':'冯','蘇':'苏','書':'书','戰':'战','語':'语','錢':'钱','還':'还','劍':'剑','謀':'谋','汴':'汴','萬':'万','來':'来','蕭':'萧','齊':'齐','衛':'卫','羅':'罗','滄':'沧','圍':'围','舊':'旧','賊':'贼','進':'进','還':'还','貴':'贵','湯':'汤','戶':'户','從':'从','會':'会','營':'营','禮':'礼','儀':'仪','罷':'罢','開':'开','發':'发','鎮':'镇','魏':'魏'};
+  const norm=s=>s.toLowerCase().replace(/[\u3400-\u9fff]/g,c=>variants[c]||c);
+  const names=t=>[t.name,...t.aliases.split(/[\s,，、;；]+/)].filter(Boolean);
+  function matcher(terms){
+    const root=new Map();
+    for(const t of terms)for(const a of names(t)){
+      let node=root;const word=norm(a);
+      for(let j=0;j<word.length;j++){const c=word[j]; if(!node.has(c))node.set(c,new Map());node=node.get(c)}
+      if(!node.term)node.term=t;
+    }
+    return text=>{
+      let s=norm(text), hits=[];
+      for(let i=0;i<s.length;){
+        let node=root,hit=null,j=i;
+        while(j<s.length&&(node=node.get(s[j]))){
+          j++;if(node.term)hit={id:node.term.id,term:node.term,start:i,end:j};
+        }
+        if(hit){hits.push(hit);i=hit.end}else i++;
+      }
+      return hits;
+    };
+  }
+  const sentences=(text,hits,key)=>hits.filter(h=>h.id===key).map(h=>{
+    let a=h.start,b=h.end;
+    while(a>0&&!/[。！？!?；\n]/.test(text[a-1])&&h.start-a<62)a--;
+    while(b<text.length&&!/[。！？!?；\n]/.test(text[b])&&b-h.end<65)b++;
+    return {...h,text:text.slice(a,b+(/[。！？!?；]/.test(text[b]||'')?1:0)).trim()};
+  });
+  function warnings(c,hits){
+    const out=[],seen=new Set();
+    for(const h of hits){
+      const t=h.term;
+      if(seen.has(t.id))continue;
+      let msg='';
+      if(t.end&&c.date>t.end)msg=t.name+'在'+when(t.end)+'已故。若为在场对白，请核对；回忆或转述可忽略。';
+      if(t.start&&c.date<t.start)msg=t.name+'的设定起于'+when(t.start)+'，晚于本章。';
+      if(msg){out.push({h,msg});seen.add(h.id)}
+    }
+    const m=/[兴興]元府/.exec(c.body);
+    if(m&&c.date<78406)out.push({h:{start:m.index,end:m.index+3},msg:'梁州在兴元元年六月改称兴元府。请核对本章地名。'});
+    const reg=/建中[元一二三四]年|興元元年|兴元元年|[貞贞]元(?:元|[一二三四五六七八九十]{1,3})年/g;
+    let year=Math.floor(c.date/100);
+    if(era(year))for(const x of c.body.matchAll(reg)){
+      let n=norm(x[0]).replace('建中一年','建中元年').replace('贞元一年','贞元元年');
+      if(n!==era(year)&&!seen.has(n)){seen.add(n);out.push({h:{start:x.index,end:x.index+x[0].length},msg:'文中有“'+x[0]+'”，本章设为'+era(year)+'。请区分当下与追述。'})}
+    }
+    return out;
+  }
+  function rank(s,date,keys,pins){
+    const months=d=>Math.floor(d/100)*12+d%100;
+    return (pins.includes(s.id)?1000:0)+(s.date===date?32:0)+s.ids.filter(k=>keys.includes(k)).length*12-Math.min(12,Math.abs(months(s.date)-months(date)));
+  }
+  const validDate=d=>Number.isInteger(d)&&d>=101&&d<=999912&&d%100>0&&d%100<=12;
+  function validate(b){
+    const ok=v=>{if(!v)throw new Error('备份的结构或内容有误，未导入。')};
+    const is=(v,max=5000000)=>typeof v==='string'&&v.length<=max;
+    const ids=new Set([...Sources.events,...Sources.people,...Sources.places].map(x=>x.id));
+    function register(x){ok(x&&is(x.id,64)&&/^[a-z0-9-]+$/i.test(x.id)&&!ids.has(x.id));ids.add(x.id)}
+    ok(b&&is(b.title,120)&&Array.isArray(b.chapters)&&b.chapters.length&&Array.isArray(b.sources)&&Array.isArray(b.terms));
+    const available=new Set([...Sources.people,...Sources.places].map(t=>t.id));
+    for(const t of b.terms){
+      register(t);available.add(t.id);
+      ok(is(t.name,50)&&t.name.trim()&&is(t.desc)&&is(t.aliases,300)&&['人','地'].includes(t.kind)&&['史料','虚构','待考'].includes(t.origin));
+      ok((!t.start||validDate(t.start))&&(!t.end||validDate(t.end)));
+      if(t.kind==='地'&&t.x!=null)ok([t.x,t.y].every(v=>Number.isFinite(v)&&v>=0&&v<=100));
+    }
+    const evidence=new Set(Sources.events.map(t=>t.id));
+    for(const s of b.sources){
+      register(s);evidence.add(s.id);
+      ok(is(s.title,180)&&is(s.source,300)&&is(s.body)&&Array.isArray(s.ids)&&s.ids.every(k=>available.has(k))&&(!s.date||validDate(s.date))&&!s.vol&&!s.hint&&!s.quote);
+    }
+    for(const c of b.chapters){
+      register(c);
+      ok(is(c.title,150)&&is(c.body)&&is(c.note)&&validDate(c.date)&&['构思','草稿','定稿'].includes(c.status)&&Array.isArray(c.pins)&&c.pins.every(k=>evidence.has(k)));
+    }
+    ok(b.chapters.some(x=>x.id===b.active));return b;
+  }
+  return {cn,id,era,when,count,book,chapter,example,matcher,norm,names,sentences,warnings,rank,validate,validDate};
+})();
+if(typeof module!=='undefined')module.exports={Desk,Sources};
+const Art=(()=>{
+ const paths={
+  write:'M13 5l6 6M4 20l5-1L21 7l-5-5L4 14l-1 7zM13 21h8',
+  archive:'M5 4h14v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M3 17h16M8 8h7M8 11h4',
+  map:'M3 5l6-2 6 3 6-2v15l-6 2-6-3-6 2zM9 3v15M15 6v15',
+  users:'M15 20v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12 7a3.5 3.5 0 1 0-7 0 3.5 3.5 0 1 0 7 0M16 4a3 3 0 0 1 0 6M17 14q5 0 5 6',
+  time:'M12 7v5l3 2M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6',
+  search:'M17 10A7 7 0 1 1 3 10a7 7 0 1 1 14 0M15 15l6 6',
+  copy:'M8 8h12v13H8zM15 5V3H3v13h2',
+  down:'M6 9l6 6 6-6',right:'M9 6l6 6-6 6',back:'M15 6l-6 6 6 6',
+  plus:'M5 12h14M12 5v14', close:'M5 5l14 14M5 19L19 5',
+  more:'M4 12h1M11.5 12h1M19 12h1', save:'M3 15v5h18v-5M12 3v12m-5-5 5 5 5-5',
+  pin:'M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17l-6-4z',
+  focus:'M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6',
+  check:'M4 13l5 5L20 6', calendar:'M4 5h16v16H4zM8 3v4M16 3v4M4 10h16',
+  pos:'M12 22S4 15 4 10a8 8 0 1 1 16 0c0 5-8 12-8 12M15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0',
+  marks:'M4 7h16M6 12h12M10 17h4', text:'M2 18l6-13 6 13M5 13h6M16 12q5-3 5 1v5m0-3q-6-1-5 2t5 0',
+  menu:'M3 5h18M3 12h18M3 19h18',ext:'M14 4h6v6M20 4L10 14M10 5H4v15h15v-6',
+  upload:'M3 15v5h18v-5M12 16V3M7 8l5-5 5 5',warn:'M12 3L2 21h20zM12 9v5m0 3v.2',
+  tag:'M4 4h9l8 8-9 9-8-8zM8 8h.2', layers:'M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5'
+ };
+ const i=(key,n=17)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${key==='more'?3:1.7}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[key]}"/></svg>`;
+ const seal='<svg width="34" height="35" viewBox="0 0 40 40" aria-hidden="true"><path fill="#a64232" d="M2 3L36 2L38 36L4 38Z"/><g fill="none" stroke="#fff6db" stroke-width="1.7"><path d="M8 11v10h24V10M19 6v15M8 27q7-5 13 0t11-1M9 32q6-5 12 0t11-1"/></g></svg>';
+ function rand(start){return ()=>((start=(start*16807)%2147483647)/2147483647)}
+ function peaks(seed,w,h,color,n){
+   let R=rand(seed),svg='';
+   for(let k=0;k<n;k++){
+    const x=R()*w,y=R()*h,r=4+R()*12;
+    svg+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${(r/10).toFixed(2)})" stroke="${color}" stroke-width=".8" fill="none"><path d="M-15 6l4-2 3-4 2 1 5-7 2-1L4-1 6-3 10 3 15 6 M-8 6l6-8-2 6M1-6L4 3 8 5M6 0l3 4"/></g>`;
+   }return svg
+ }
+ function landscape(){
+   let ink='',R=rand(983);
+   for(let k=0;k<5;k++){
+     let line='M-4 168 ',shade='',alt=36+16*k;
+     for(let x=-4;x<=274;x+=2){
+       let y=alt+10*Math.sin(x/26+k*2)+4*Math.sin(x/7)+3*R()+Math.pow(Math.abs(x-199+20*k)/80,1.3)*22;
+       if(k>2)y=alt+22+12*Math.sin(x/42+k*2)+3*Math.sin(x/15)+R()*3;
+       line+='L'+x+' '+y.toFixed(1);shade+=`M${x} ${y.toFixed(1)}l${Math.round(Math.sin(x/28)*6)} ${3+Math.round(21*R())}`;
+     }
+     ink+=`<path d="${line}V170Z" fill="${['#d2d6bd','#afc3ac','#89a597','#60887d','#315f55'][k]}"/><path d="${shade}" stroke="#1f473e" opacity=".16" stroke-width=".85"/>`;
+   }
+   let tower='';
+   for(let a=0;a<5;a++)tower+=`<g transform="translate(176 ${97-a*8}) scale(${1-a*.122})"><path d="M-9 8v-8h-10q9-2 15-8h8q5 6 15 8H9v8z" fill="#25493e"/><path stroke="#f0dab0" d="M-5 1v4M0 1v4M5 1v4"/></g>`;
+   return `<svg viewBox="0 0 260 154" preserveAspectRatio="xMidYMax slice" width="100%" height="100%" aria-hidden="true"><defs><linearGradient id="silk" x2=".15" y2="1"><stop stop-color="#eee8d2"/><stop offset="1" stop-color="#c8d5bc"/></linearGradient></defs><path fill="url(#silk)" d="M0 0h260v154H0z"/><circle cx="215" cy="37" r="16" fill="#bf6349"/>${ink}<path fill="#22493e" d="M141 116q18-16 35-14t56 38h-94z"/>${tower}<path d="M176 54V66M117 38q5 0 8 4 3-5 8-6M134 50q4 0 6 3 2-3 6-4" fill="none" stroke="#22493e"/><path d="M0 120Q59 96 130 129T260 121V155H0" fill="#24574e"/><path d="M0 133Q56 113 125 139T260 136V155H0" fill="#173f39"/></svg>`
+ }
+ function base(){
+   let m=peaks(984,745,53,'#b9b59a',115),q=peaks(532,448,40,'#acae8e',84);
+   return `<svg class="geography" viewBox="0 0 800 520" preserveAspectRatio="none" aria-hidden="true">
+   <defs><pattern id="mesh" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" stroke="#a2966c" opacity=".22"/></pattern></defs>
+   <path fill="#efebd9" d="M0 0h800v520H0z"/>
+   <path fill="#d8dfc9" d="M0 0h550l-43 34-133 62-80-7-102 60-76-13L0 206zM0 280l90 15 46-13 93 21 86-12 147 30 130 3 130 47 78-10v159H0z"/>
+   <path fill="#e7dfc2" d="M600 0h200v165l-43-12-50-47-66 1zM0 400l190 3 221 33-53 20-169 7L0 450z"/>
+   <path fill="url(#mesh)" d="M0 0h800v520H0z"/>
+   <g opacity=".74"><g transform="translate(10 28) rotate(-8)">${q}</g><g transform="translate(0 315) rotate(4)">${m}</g><g transform="translate(430 459)">${q}</g></g>
+   <g fill="none" stroke="#89aeaa" stroke-linecap="round"><path stroke-width="6" d="M703 -10q-25 50-18 90T664 146Q638 209 687 229T811 238"/><path stroke-width="4" d="M-10 242Q58 260 106 241T200 229Q230 224 276 245T396 248 520 233 612 221L679 224"/>
+   <path stroke-width="3" d="M50 -12Q100 27 138 67T225 90Q275 96 300 134T383 172Q406 197 428 239M0 436Q99 456 158 436T290 445 417 444Q500 446 560 516M530 -5Q536 63 563 113T602 157Q633 173 624 220"/></g>
+   <g fill="#526957" opacity=".75" font-size="18" font-family="serif" letter-spacing="9"><text x="280" y="365">秦 岭</text><text x="88" y="254" fill="#3c777a">渭水</text><text x="703" y="98" fill="#3c777a" writing-mode="tb">黄河</text><text x="332" y="103">北 山</text><text x="480" y="399">商 山</text></g>
+   <g transform="translate(747 46)" fill="#4b6255"><path d="M0 -18L-9 10 0 5 9 10Z"/><text y="-24" text-anchor="middle" font-size="16">北</text></g></svg>`;
+ }
+ return {i,seal,landscape:landscape(),base:base()};
+})();
+(()=>{
+const $=id=>document.getElementById(id),D=Desk,I=Art.i,storeKey='shanhe.v1',modal=$('modal');
+const esc=t=>String(t??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
+const btn=(action,label,cl='',key='',title='')=>`<button type="button" class="${cl}" data-a="${action}" data-k="${esc(key)}" ${title?'title="'+esc(title)+'" aria-label="'+esc(title)+'"':''}>${label}</button>`;
+const icon=(a,k,label,key='',cl='')=>btn(a,I(k),'icon '+cl,key,label);
+const field=(label,el)=>`<label class="field"><span>${label}</span>${el}</label>`;
+const inp=(name,val='',opts='')=>`<input name="${name}" value="${esc(val)}" ${opts}>`;
+const ta=(n,v='',opts='')=>`<textarea name="${n}" ${opts}>${esc(v)}</textarea>`;
+const opts=(list,val)=>list.map(x=>`<option ${x===val?'selected':''}>${esc(x)}</option>`).join('');
+const empty=t=>`<p class="empty">${esc(t)}</p>`;
+const one=(items,id)=>items.find(x=>x.id===id);
+const unique=a=>[...new Set(a)];
+let state={books:[],active:''},failed=false,locked=false,saved='',version,tab='write',side='evidence',scale=18,mark=true,focused=false;
+let b,c,terms,scan,sources,hits,keys,filter='',type='全部',year=0,spot='ca',big=1,actionSave,notifyTimer,overlayHistory=[],screen='';
+const positions=new WeakMap();
+let renderedChapter=null;
+const nav=[['write','书稿'],['archive','史料库'],['users','人地志'],['time','编年'],['map','舆图']];
+function notify(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(notifyTimer);notifyTimer=setTimeout(()=>$('toast').classList.remove('show'),3000)}
+function load(){
+ try{
+   const raw=localStorage.getItem(storeKey);
+   if(raw){let parsed=JSON.parse(raw);parsed.books.forEach(D.validate);if(!one(parsed.books,parsed.active))throw Error();state=parsed;version=state.version}
+ }catch{failed=true;locked=true}
+ if(!state.books.length){let ex=D.example();state={books:[ex],active:ex.id}}
+ sync();
+}
+function sync(){
+ b=one(state.books,state.active);c=one(b.chapters,b.active);terms=[...Sources.people,...Sources.places,...b.terms];scan=D.matcher(terms);
+ sources=[...Sources.events,...b.sources.map(s=>({...s,ids:unique(scan(s.body).map(x=>x.id))}))];
+}
+function status(){
+ if($('saved'))$('saved').innerHTML=failed?I('warn')+'未保存 · 请备份':I('check',15)+(saved?'已保存 '+saved:'本地自动保存');
+ $('saved')?.classList.toggle('risk',failed);
+}
+function save(){
+ try{
+  if(locked)throw Error();
+  const previous=localStorage.getItem(storeKey);
+  if((previous?JSON.parse(previous).version:undefined)!==version){locked=true;throw Error()}
+  const v=D.id();localStorage.setItem(storeKey,JSON.stringify({...state,version:v}));version=v;
+  failed=false;saved=new Date().toTimeString().slice(0,5);
+ }catch{if(!failed)notify('本地写入失败或另一页已更新，请先导出本书备份。');failed=true}
+ status();
+}
+window.addEventListener('storage',e=>{if((e.key===storeKey||!e.key)&&e.storageArea===localStorage){locked=failed=true;status();notify('另一页改动了书库。请导出当前书稿再刷新。')}});
+window.addEventListener('beforeunload',e=>{if(failed){e.preventDefault();e.returnValue=true}});
+function header(){
+ $('top').innerHTML=`<div class="brand">${Art.seal}<b>山河笺</b></div><nav>${nav.map(([k,t])=>btn('nav',I(k,18)+t,k===tab?'selected':'',k)).join('')}</nav>
+ <div class="tools">${btn('search',I('search')+'<span>搜索</span><kbd>Ctrl K</kbd>','searchbar')}${icon('guide','archive','使用指南与史料说明')}${btn('backup',I('save')+'<span>导入导出</span>','stroke','','导入导出')}</div>`;
+}
+function bookBanner(){return btn('books',Art.landscape+`<span class="bookinfo"><small>${b.demo?'示例书稿':'我的书稿'}　${I('down',14)}</small><b>${esc(b.title)}</b></span>`,'bookbanner','','切换或新建书稿')}
+function chapterList(){
+ return b.chapters.map((x,j)=>btn('chapter',`<span class="num">${String(j+1).padStart(2,'0')}</span><span class="cut">${esc(x.title||'未命名章节')}</span><span class="dot d${x.status}" title="${x.status}"></span>`,'chapter '+(x===c?'active':''),x.id,x.title||'未命名章节')).join('')
+}
+function compose(){
+ const j=b.chapters.indexOf(c);
+ return `<div class="workdesk">
+ <aside id="left">${bookBanner()}<div class="railtitle"><b>章节目录</b><small>${b.chapters.length}</small><span class="grow"></span>${icon('new','plus','新增章节')}</div>
+ <div class="chapters" id="chapters">${chapterList()}</div>
+ ${btn('new',I('plus',16)+'新建章节','addchapter')}
+ <div class="shelf">${btn('books',I('layers',16)+'切换或新建书稿','textbtn')}</div><div class="bookstats"><div><span>全书字数</span><b id="whole"></b></div><div><span>定稿章节</span><b>${b.chapters.filter(c=>c.status==='定稿').length} / ${b.chapters.length}</b></div></div></aside>
+ <section id="paper">
+ <div class="bar"><div class="trail">${btn('books',esc(b.title),'cut')}<span> / </span>${btn('chapters','第'+D.cn(j+1)+'章'+I('down',13))}</div><div class="grow"></div>
+ ${icon('toggle','tag','开关实体着色','','marked '+(mark?'enabled':''))}${icon('size','text','字体和字号')}${icon('focus','focus',focused?'退出专注':'专注写作')}${icon('manage','more','章节操作')}</div>
+ <div class="draft"><input id="title" aria-label="章节标题" placeholder="输入章节标题" maxlength="150" value="${esc(c.title)}">
+ <div class="meta">${btn('date',I('calendar',15)+esc(D.when(c.date))+' · '+Math.floor(c.date/100)+I('down',13),'date')}<select aria-label="章节状态" id="status">${opts(['构思','草稿','定稿'],c.status)}</select><span id="cnt"></span><span id="saved"></span></div>
+ <div id="editor" style="--size:${scale}px"><div class="layer" id="highlight" aria-hidden="true"></div><textarea id="body" aria-label="小说正文" spellcheck="false" placeholder="写下这一章的第一句话……"></textarea></div>
+ <div class="bottom"><span class="subtle" id="selectHint">选中词句可查证或建条目</span><span class="grow"></span>${btn('lookup',I('search',15)+'查证')}${btn('capture',I('plus',15)+'记入人地志')}${btn('aside',I('layers',16)+'考据','mobile')}</div></div>
+ </section>
+ <aside id="right"><div class="bar tabs">${[['evidence','随文考据'],['notes','章笺'],['check','校勘']].map(([k,t])=>btn('side',t+(k==='check'?'<span id="warnCount"></span>':''),side===k?'selected':'',k)).join('')}${icon('aside','close','关闭考据','','mobile')}</div><div id="context"></div></aside>
+ </div>`;
+}
+function show(){
+ const previous=$('body');
+ if(previous&&renderedChapter)positions.set(renderedChapter,[previous.selectionStart,previous.selectionEnd,previous.scrollTop]);
+ renderedChapter=null;
+ document.body.classList.toggle('focus',focused&&tab==='write');header();
+ if(tab==='write'){
+   $('main').innerHTML=compose();$('body').value=c.body;
+   $('chapters').querySelector('.active')?.scrollIntoView({block:'nearest'});
+   $('body').addEventListener('scroll',mirror);
+   $('body').addEventListener('dblclick',()=>{const h=inside();if(h)detail(h.id)});
+   update();status();renderedChapter=c;
+   if(positions.has(c)){
+    const [start,end,top]=positions.get(c);
+    $('body').setSelectionRange(start,end);$('body').scrollTop=top;mirror()
+   }
+ }else library();
+}
+function mirror(){$('highlight').scrollTop=$('body').scrollTop}
+function marked(text,arr,interactive=false){
+ let html='',p=0;
+ for(const x of arr){
+   let v=esc(text.slice(x.start,x.end)),cl=x.term.kind==='地'?'place':'person';
+   html+=esc(text.slice(p,x.start))+(interactive?btn('entity',v,'inline '+cl,x.id):`<mark class="${cl}">${v}</mark>`);
+   p=x.end;
+ }
+ return html+esc(text.slice(p));
+}
+function update(){
+ hits=scan(c.body);keys=unique(hits.map(h=>h.id));
+ $('cnt').textContent=D.count(c.body).toLocaleString()+' 字';
+ $('whole').textContent=b.chapters.reduce((a,t)=>a+chapterCount(t),0).toLocaleString();
+ $('highlight').innerHTML=mark?marked(c.body,hits)+'\n':'';
+ mirror();if(side!=='notes')context();else if(!$('note'))context();else $('warnCount').textContent=D.warnings(c,hits).length||'';
+}
+function chapterCount(x){
+ if(!lengths.has(x)||lengths.get(x).body!==x.body)lengths.set(x,{body:x.body,n:D.count(x.body)});
+ return lengths.get(x).n;
+}
+function inside(){
+ const area=$('body');
+ return hits.find(x=>x.start<=area.selectionStart&&area.selectionStart<x.end&&area.selectionEnd<=x.end);
+}
+const getSelected=()=>{const el=$('body');return el.value.slice(el.selectionStart,el.selectionEnd).trim()};
+function selectRange(from,to){
+ if(tab!=='write')go('write');
+ $('right').classList.remove('open');
+ const el=$('body');el.focus();el.setSelectionRange(from,to);
+ const measure=document.createElement('span');measure.textContent=c.body.slice(0,from);const hl=$('highlight');
+ hl.replaceChildren(measure,document.createTextNode('▏'));let y=measure.getClientRects();let offset=y.length?y[y.length-1].bottom-hl.getBoundingClientRect().top+hl.scrollTop:0;
+ hl.innerHTML=mark?marked(c.body,hits)+'\n':'';el.scrollTop=Math.max(0,offset-el.clientHeight*.38);mirror();
+}
+const tag=t=>btn('entity',esc(t.name)+(t.origin==='虚构'?'<sup>虚</sup>':''),'tag '+(t.kind==='地'?'place':'person'),t.id);
+const tagList=ids=>unique(ids).map(k=>one(terms,k)).filter(Boolean).map(tag).join('');
+function sourceName(s){return s.vol?'《资治通鉴》卷'+s.vol:s.source||'自录资料'}
+function row(s){
+ return btn('source',`<span class="rowTop"><span>${esc(D.when(s.date))}</span><small>${esc(s.vol?'卷'+s.vol:'自录')}</small>${c.pins.includes(s.id)?I('pin',14):''}</span><b>${esc(s.title)}</b><span class="preview">${esc(s.body)}</span>`,'srow',s.id);
+}
+function context(){
+ const panel=$('context'),checks=D.warnings(c,hits);
+ if($('warnCount'))$('warnCount').textContent=checks.length?' '+checks.length:'';
+ document.querySelectorAll('[data-a=side]').forEach(el=>el.classList.toggle('selected',el.dataset.k===side));
+ if(side==='notes'){
+   const list=c.pins.map(k=>one(sources,k)).filter(Boolean);
+   panel.innerHTML=`<div class="sub"><b>本章构思</b><small>独立于正文</small></div><textarea id="note" placeholder="记下伏笔、人物动机、待考问题……"></textarea><div class="sub"><b>所引史料</b><small>${list.length} 条</small></div>${list.map(row).join('')||empty('打开一条史料，点“钉入本章”。')}${btn('nav','浏览史料库'+I('right',14),'textbtn','archive')}`;
+   $('note').value=c.note;return;
+ }
+ if(side==='check'){
+   panel.innerHTML=`<div class="sub"><b>时间核对</b><small>${esc(D.when(c.date))}</small></div>${checks.map(({h,msg})=>btn('range',I('warn',17)+esc(msg),'alert',h.start+':'+h.end)).join('')||empty('暂未触发已知的日期规则。')}
+    <p class="fine">按人物生卒、年号与兴元府改名时间提示。仅检查已录入的规则，回忆与架空情节请自行辨别。</p><div class="sub"><b>本月史事</b></div>${sources.filter(s=>s.date===c.date).map(row).join('')||empty('本月暂无史料，可自行录入。')}`;return;
+ }
+ const people=keys.filter(k=>one(terms,k).kind==='人'),places=keys.filter(k=>one(terms,k).kind==='地');
+ let related=sources.filter(s=>c.pins.includes(s.id)||s.date===c.date||s.ids.some(k=>keys.includes(k))).sort((a,b)=>D.rank(b,c.date,keys,c.pins)-D.rank(a,c.date,keys,c.pins));
+ const mapped=places.filter(k=>one(terms,k).x!=null);
+ panel.innerHTML=`<div class="sub"><b>本章提及</b><small>${keys.length} 个词条</small>${icon('term','plus','新建人物或地点')}</div>
+ ${[["人物",people],["地名",places]].map(([t,a])=>`<div class="tagrow"><span>${t}</span><div class="tags">${a.length?tagList(a):'<small>暂无匹配</small>'}</div></div>`).join('')}
+ <div class="sub maphead"><b>关中舆图</b><small>示意</small>${btn('expand',I('focus',15),'icon',mapped[0]||'ca','展开舆图')}</div>
+ ${chart(mapped[0]||'',mapped,true)}
+ <div class="sub"><b>相关史料</b>${btn('nav','全部'+I('right',14),'link','archive')}</div>${related.slice(0,6).map(row).join('')||empty('暂无相关史料，可自行录入。')}`;
+}
+function chart(selected,linked,mini=false,picking=false,pt=null){
+ const dots=terms.filter(t=>t.kind==='地'&&t.x!=null&&(!mini||linked.includes(t.id)||['ca','ft','hz','tg','fx','lzhou','lt'].includes(t.id)));
+ return `<div class="chart ${mini?'mini':''} ${picking?'picker':''}" ${picking?'id="pick"':''}>${Art.base}${dots.map(t=>{
+  const cls='point '+(selected===t.id?'current':linked.includes(t.id)?'mentioned':'')+(t.x>82?' reverse':'')+(t.id==='xy'||t.id==='dwei'||t.id==='lt'?' below':'');
+  return `<button type="button" class="${cls}" style="left:${t.x}%;top:${t.y}%" data-a="${picking?'pick':mini?'entity':'spot'}" data-k="${t.id}" title="${esc(t.name)}"><span>${esc(t.name)}</span></button>`;
+ }).join('')}${picking?'<i id="cross" style="'+(pt?'left:'+pt[0]+'%;top:'+pt[1]+'%':'display:none')+'"></i>':''}</div>`;
+}
+function go(where){
+ tab=where;focused=false;filter='';type='全部';year=0;big=1;show();
+}
+function jump(id){b.active=id;side='evidence';sync();save();go('write')}
+function pageTitle(){return {archive:'史料库',time:'史事编年',users:'人地志',map:'关中舆图'}[tab]}
+function library(){
+ $('main').innerHTML=`<section class="library"><div class="pagehead"><div><small>${esc(b.title)}　/　${esc(c.title||'未命名章节')}</small><h1>${pageTitle()}</h1></div><div class="tools">${tab==='users'?btn('term',I('plus')+'新建词条','primary'):tab==='map'?btn('term',I('plus')+'标记地点','primary','place'):btn('addsource',I('plus')+'录入史料','primary')}${btn('nav','返回书稿','stroke','write')}</div></div>
+ <div class="filters">${tab==='map'?'':I('search')+'<input id="filter" placeholder="检索名称、正文或别名…" aria-label="页内搜索">'}<div id="filters"></div></div><div id="results"></div></section>`;
+ results();
+}
+function matchQuery(s,q){return D.norm(s).includes(D.norm(q.trim()))}
+function includesSource(s,q){
+ return matchQuery([s.title,s.body,s.quote,sourceName(s),D.when(s.date),s.date,...s.ids.map(k=>{let t=one(terms,k);return t?t.name+t.aliases:''})].join(' '),q);
+}
+function results(){
+ const out=$('results'),ff=$('filters');
+ let years=unique([783,784,785,...sources.filter(x=>x.date).map(x=>Math.floor(x.date/100))]).sort((a,b)=>a-b);
+ ff.innerHTML=tab==='users'?['全部','人物','地名','自建'].map(t=>btn('type',t,t===type?'chosen':'',t)).join(''):tab==='map'?'<small>地点位置与河道均为示意，不能据此估算里程。</small>':`<select id="year" aria-label="年份"><option value="0">全部年份</option>${years.map(y=>`<option value="${y}" ${year===y?'selected':''}>${y}　${D.era(y)}</option>`).join('')}</select>`+['全部','本章所引','自录'].map(t=>btn('type',t,t===type?'chosen':'',t)).join('');
+ if(tab==='users'){
+   const list=terms.filter(t=>matchQuery(t.name+' '+t.aliases+' '+t.desc,filter)&&(type==='全部'||type.startsWith(t.kind)||type==='自建'&&b.terms.includes(t)));
+   out.innerHTML=`<p class="fine">${list.length} 个条目　·　点开可查书稿中的原句及关联史事</p><div class="cards">${list.map(t=>btn('entity',`<span class="rowTop">${I(t.kind==='人'?'users':'pos')}${t.kind==='人'?'人物':'地点'} · ${t.origin}</span><b>${esc(t.name)}</b><span class="preview">${esc(t.desc||t.aliases||'暂无说明')}</span>`,'card',t.id)).join('')||empty('没有匹配的条目。')}</div>`;
+ }else if(tab==='map'){
+   let t=one(terms,spot)||one(terms,'ca');
+   const list=sources.filter(s=>s.ids.includes(t.id));
+   out.innerHTML=`<div class="atlas"><section><div class="geoframe"><div id="surface" style="width:${big*100}%">${chart(t.id,unique(scan(c.body).map(h=>h.id)))}</div></div>
+   <div class="bottom">${btn('zoom','−','stroke','-1')}${btn('zoom',Math.round(big*100)+'%','link','0')}${btn('zoom','＋','stroke','1')}<span class="grow"></span><small>朱色为选中地点　绿色为本章提及</small></div><div class="tags">${terms.filter(x=>x.kind==='地'&&x.x!=null).map(x=>btn('spot',esc(x.name),'tag place',x.id)).join('')}</div></section>
+   <div class="atlasSide"><h2>${esc(t.name)}${icon('entity','right','查阅地名及书稿原句',t.id)}</h2><p>${esc(t.desc)}</p>${chapterRefs(t.id)}<div class="sub"><b>相关史事</b><small>${list.length} 条</small></div>${list.map(row).join('')||empty('尚无相关史料。')}</div></div>`;
+ }else{
+   const list=sources.filter(s=>(!year||year===Math.floor(s.date/100))&&(type==='全部'||type==='本章所引'&&c.pins.includes(s.id)||type==='自录'&&!s.vol)&&includesSource(s,filter)).sort((a,b)=>(a.date||Infinity)-(b.date||Infinity));
+   let data='';
+   if(tab==='archive')data=`<div class="cards">${list.map(row).join('')}</div>`;
+   else for(let d of unique(list.map(s=>s.date))){
+      data+=`<div class="timeline ${d===c.date?'now':''}"><div><b>${D.when(d)}</b><small>${d?Math.floor(d/100)+' 年':''} ${d===c.date?'· 本章':''}</small></div><div>${list.filter(s=>s.date===d).map(row).join('')}</div></div>`;
+   }
+   out.innerHTML=`<p class="fine">${list.length} 条　·　史料按传统月序排列，摘要为编写者转述。点击查看出处与原文短引。</p>${list.length?data:empty('此条件下暂无资料。')}`;
+ }
+}
+
+
+function dialog(title,html,fn=null,label='保存'){
+ actionSave=fn;
+ modal.innerHTML=`<div class="modalHead">${overlayHistory.length?icon('back','back','返回'):''}<h2 id="modalTitle">${esc(title)}</h2>${icon('close','close','关闭')}</div><form id="form"><div class="modalBody">${html}</div>${fn?`<div class="actions">${btn('close','取消','stroke')}<button class="primary" type="submit">${label}</button></div>`:''}</form>`;
+ if(!modal.open)modal.showModal();
+ modal.querySelector('.modalBody').scrollTop=0;modal.querySelector('input,textarea')?.focus()
+}
+function route(key,task){
+ if(modal.open&&screen&&screen!==key)overlayHistory.push(screen);
+ screen=key;task()
+}
+function close(){modal.close();overlayHistory=[];screen='';actionSave=null}
+function previous(){let k=overlayHistory.pop();screen='';let a=k.slice(2);if(k[0]==='s')source(a);else if(k[0]==='t')detail(a);else search(a)}
+function chapterRefs(id){
+ let html='',num=0;
+ for(const x of b.chapters){
+  if(num>=60)break;
+  for(const m of D.sentences(x.body,scan(x.body),id)){
+   if(num++>=60)break;
+   html+=btn('locate',`<small>${esc(x.title||'未命名章节')} · 第 ${Array.from(x.body.slice(0,m.start)).length+1} 字</small><span>${esc(m.text)}</span>`,'ref',x.id+':'+m.start+':'+m.end);
+  }
+ }
+ let out=html?'<div class="sub"><b>书稿原句</b><small>最多显示 60 处</small></div>'+html:'';
+ let refs='';
+ num=0;
+ for(const s of sources.filter(x=>!x.vol&&x.ids.includes(id))){
+  if(num>=40)break;
+  for(const m of D.sentences(s.body,scan(s.body),id)){
+   if(num++>=40)break;
+   refs+=btn('passage','<small>'+esc(s.title)+' · '+esc(s.source)+'</small><span>'+esc(m.text)+'</span>','ref',[s.id,m.start,m.end].join(':'));
+  }
+ }
+ return out+(refs?'<div class="sub"><b>自录史料原句</b><small>最多显示 40 处</small></div>'+refs:'');
+}
+function detail(id){
+ const t=one(terms,id);if(!t)return;
+ let relates=sources.filter(s=>s.ids.includes(id));
+ const freq=new Map();
+ for(const s of relates)for(const k of s.ids)if(k!==id)freq.set(k,(freq.get(k)||0)+1);
+ const neighbors=[...freq.keys()].sort((p,q)=>freq.get(q)-freq.get(p)).slice(0,10);
+ route('t:'+id,()=>dialog(t.name,`<div class="modalTools"><small>${t.kind==='人'?'人物':'地点'}　·　${t.origin}${t.end?'　·　卒于'+D.when(t.end):''}</small><span class="grow"></span>
+ ${b.terms.includes(t)?btn('term',I('write',15)+'编辑','stroke',t.id):''}
+ ${t.kind==='地'&&t.x!=null?btn('expand','舆图定位','primary',id):''}</div>
+ ${t.aliases?'<p class="fine">别名或异写　'+esc(t.aliases)+'</p>':''}<p class="prose">${esc(t.desc||'尚未填写说明。')}</p>
+ ${neighbors.length?'<div class="sub"><b>同条史料关联</b><small>仅表示共现</small></div><div class="tags">'+tagList(neighbors)+'</div>':''}
+ ${chapterRefs(id)}<div class="sub"><b>相关史料</b><small>${relates.length} 条</small></div>${relates.map(row).join('')||empty('暂无史料，试试录入自己的摘抄。')}`));
+}
+const url=vol=>'https://zh.wikisource.org/zh/'+encodeURIComponent('資治通鑑_(維基文庫點校本)')+'/'+encodeURIComponent('卷'+vol);
+function source(id){
+ const s=one(sources,id),pinned=c.pins.includes(id);
+ route('s:'+id,()=>dialog(s.title,`<div class="modalTools"><span class="rust">${D.when(s.date)} ${s.date?' · '+Math.floor(s.date/100):''}</span> <span class="grow"></span>${s.vol?'':icon('editSource','write','编辑摘抄',s.id)}
+ ${btn('pin',I(pinned?'check':'pin',15)+(pinned?'移出本章':'钉入本章'),pinned?'stroke':'primary',s.id)}</div>
+ <p class="fine">${esc(sourceName(s))}　${s.vol?'<a href="'+url(s.vol)+'" target="_blank" rel="noopener noreferrer">查阅卷文 '+I('ext',13)+'</a>':''}</p>
+ <div class="label">${s.vol?'史事摘要':'自录资料 · 按原样显示'}</div><p class="prose">${marked(s.body,scan(s.body),true)}</p>
+ ${s.quote?'<blockquote>'+esc(s.quote)+'<small>原文短引 · '+esc(sourceName(s))+'</small></blockquote>':''}
+ ${s.hint?'<div class="tip"><b>写作提示</b>'+esc(s.hint)+'</div>':''}
+ <div class="sub"><b>关联人地</b></div><div class="tags">${tagList(s.ids)||'尚无匹配'}</div>
+ <div class="sub"><b>当前章节</b><small>${esc(c.title||'未命名章节')}</small></div><div class="modalTools">${btn('append','摘入章笺','stroke',id)}${s.date?btn('setDate','将本章设为该月','stroke',s.id):''}</div>`));
+}
+function books(){
+ dialog('我的书稿',`<p class="fine">每本书单独保存章节、自建词条和史料。示例中的杜衡及其故事均为虚构。</p>${state.books.map(x=>btn('book',`<b>${esc(x.title)}</b><small>${x.demo?'示例 · ':''}${x.chapters.length} 章</small>${b===x?I('check'):I('right')}`,'pickbook',x.id)).join('')}
+ <div class="modalTools">${btn('rename','修改本书书名','stroke')}${btn('backup','导入导出','stroke')}</div>
+ <hr>${field('新建书稿',inp('title','','required maxlength="120" placeholder="新书名"'))}`,f=>{
+ let title=f.get('title').trim();if(!title)throw Error('请填写书名');addBook(D.book(title))
+ },'新建空白书稿')
+}
+function addBook(x){state.books.push(x);state.active=x.id;sync();save();close();side='evidence';spot='ca';go('write')}
+function dateSelect(d,maybe=false){
+ return `<div class="pair">${field('公元年份',inp('year',d?Math.floor(d/100):'',`type="number" min="1" max="9999" ${maybe?'placeholder="可留空"':'required'}`))}
+ ${field('传统月序','<select name="month">'+Array.from({length:12},(_,i)=>`<option value="${i+1}" ${i+1===d%100?'selected':''}>${i?D.cn(i+1):'正'}月</option>`).join('')+'</select>')}</div>`
+}
+const dateRead=f=>f.get('year')?Number(f.get('year'))*100+Number(f.get('month')):0;
+function newChapter(){
+ dialog('新建章节',field('章节标题',inp('title','','maxlength="150" placeholder="可稍后填写"'))+dateSelect(c.date)+field('本章构思',ta('note','','placeholder="可选，不计入正文字数"')),f=>{
+   const x=D.chapter(dateRead(f),f.get('title').trim());x.note=f.get('note');b.chapters.push(x);close();jump(x.id);$('body').focus()
+ },'开始写作')
+}
+function manage(){
+ const n=b.chapters.indexOf(c);
+ dialog('章节操作',`<p>第${D.cn(n+1)}章　${esc(c.title)}</p><div class="modalTools">${n?btn('move','上移一章','stroke','-1'):''}${n<b.chapters.length-1?btn('move','下移一章','stroke','1'):''}${btn('duplicate','复制本章','stroke')}${btn('chapterMD','导出正文','stroke')}${b.chapters.length>1?btn('remove','删除本章','danger'):''}</div>`)
+}
+function refresh(){sync();save();close();show()}
+
+function termForm(key='',preset=''){
+ const old=one(b.terms,key),t=old||{kind:key==='place'?'地':'人',name:preset,origin:'待考',aliases:'',desc:''};
+ let pt=t.x!=null?[t.x,t.y]:null;
+ dialog(old?'编辑词条':'新建词条',`<div class="pair">${field('名称',inp('name',t.name,'required maxlength="50"'))}${field('类型','<select name="kind" id="kind">'+opts(['人','地'],t.kind)+'</select>')}</div>
+ <div class="pair">${field('异写或别名',inp('aliases',t.aliases,'maxlength="300" placeholder="用空格或顿号分开"'))}${field('性质','<select name="origin">'+opts(['待考','史料','虚构'],t.origin)+'</select>')}</div>
+ ${field('说明与依据',ta('desc',t.desc,'placeholder="人物动机、地点沿革，或所据书名与卷次"'))}
+ <section id="who" ${t.kind==='地'?'hidden':''}><div class="pair">${field('出生年月（可选）',inp('start',t.start,'type="number" placeholder="如 75204"'))}${field('去世年月（可选）',inp('end',t.end,'type="number" placeholder="如 78508"'))}</div><small>用年份接两位月份，如 78508 表示贞元元年八月。</small></section>
+ <section id="where" ${t.kind==='人'?'hidden':''}><p class="fine">可点击示意图放置标记。${btn('clearpoint','清除标记','link')}</p>${chart('',[],false,true,pt)}</section>
+ ${old?btn('dropTerm','删除自建词条','danger',old.id):''}`,f=>{
+   let name=f.get('name').trim(),kind=f.get('kind'),aliases=f.get('aliases').trim();
+   if(!name)throw Error('请填写名称');
+   const rec={id:old?old.id:D.id(),name,kind,aliases,desc:f.get('desc'),origin:f.get('origin')};
+   let words=D.names(rec).map(D.norm);
+   const clash=terms.find(z=>z!==old&&D.names(z).some(n=>words.includes(D.norm(n))));
+   if(clash)throw Error('名称或别名已归入「'+clash.name+'」');
+   if(kind==='人'){
+    for(let k of ['start','end'])if(f.get(k)){let v=Number(f.get(k));if(!D.validDate(v))throw Error('年月请写成 78508 这样的数字');rec[k]=v}
+    if(rec.start>rec.end)throw Error('出生年月晚于去世年月')
+   }else if(pt){[rec.x,rec.y]=pt}
+   if(old)b.terms[b.terms.indexOf(old)]=rec;else b.terms.push(rec);
+   if(spot===rec.id&&rec.x==null)spot='ca';
+   refresh();notify('已更新本书词表')
+ },'保存词条');
+ $('kind').onchange=()=>{$('where').hidden=$('kind').value==='人';$('who').hidden=!$('where').hidden};
+ $('pick').onclick=e=>{
+   let r=$('pick').getBoundingClientRect();
+   pt=[(e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height].map(x=>Math.max(2,Math.min(98,Math.round(x*1000)/10)));
+   $('cross').style.cssText='left:'+pt[0]+'%;top:'+pt[1]+'%';
+ };
+ modal.querySelector('[data-a=clearpoint]').onclick=()=>{pt=null;$('cross').style.display='none'};
+}
+function sourceForm(id=''){
+ const s=one(b.sources,id);
+ dialog(s?'编辑资料':'录入史料',`${field('标题',inp('title',s?.title,'maxlength="180" required placeholder="如 朔方军的行程"'))}${field('出处',inp('source',s?.source,'maxlength="300" required placeholder="书名、卷次或校勘说明"'))}
+ ${dateSelect(s?.date||0,true)}${field('文本',ta('body',s?.body,'required id="excerpt" class="long" placeholder="粘贴原文，保存后会按本书词表标注人地。"'))}
+ <div class="modalTools">${btn('readtxt',I('upload')+'读入 TXT / MD','stroke')}<small>UTF-8，单次最多 1 MB</small>${s?btn('dropSource','删除资料','danger',s.id):''}</div>`,f=>{
+   const item={id:s?s.id:D.id(),title:f.get('title').trim(),source:f.get('source').trim(),date:dateRead(f),ids:[],body:f.get('body').trim()};
+   if(!item.body||!item.title||!item.source)throw Error('请填写标题、出处和文本');
+   if(s)Object.assign(s,item);else b.sources.push(item);
+   type='全部';year=0;filter='';refresh();source(item.id)
+ },'保存并标注');
+}
+function search(q=''){
+ route('q:'+q,()=>dialog('全书搜索',`<input class="global" id="query" placeholder="搜索书稿、章笺、人地、史料…" value="${esc(q)}"><div id="found"></div>`));
+ searchResults(q)
+}
+function searchResults(q){
+ screen='q:'+q;let word=q.trim();
+ if(!word){$('found').innerHTML='<p class="fine">试试搜索一位人物或一个地点</p><div class="tags">'+tagList(['ca','ft','lh','ls','dx'])+'</div>';return}
+ let chapters='';
+ for(const x of b.chapters){
+  const j=D.norm(x.body).indexOf(D.norm(word));
+  if(j>=0||matchQuery(x.title+' '+x.note,word))chapters+=btn('locate','<small>书稿 · '+esc(x.title||'无题')+'</small><span>'+esc(j>=0?x.body.slice(Math.max(j-14,0),j+34):x.note.slice(0,70))+'</span>','ref',[x.id,Math.max(j,0),j>=0?j+word.length:0].join(':'));
+ }
+ const all=terms.filter(t=>matchQuery(t.name+' '+t.aliases+' '+t.desc,word)).map(tag).join('');
+ const ss=sources.filter(s=>includesSource(s,word)).map(row).join('');
+ $('found').innerHTML='<div class="tags">'+all+'</div>'+chapters+ss+(all||chapters||ss?'':empty('没有匹配内容'));
+}
+function backup(){
+ dialog('导入导出',`<p class="prose">当前书稿　<b>${esc(b.title)}</b> · ${b.chapters.length} 章</p>
+ <div class="modalTools">${btn('json',I('save')+'本书备份 JSON','primary')}${btn('md','全书 Markdown','stroke')}${btn('chapterMD','本章正文','stroke')}</div>
+ <p class="fine">备份包含章节、章笺、引用、自建词条与自录史料。Markdown 只含书名、章名和正文。</p>
+ <hr>${btn('import',I('upload')+'从 JSON 导入副本','stroke')}<p class="fine">导入会新建书稿，不会覆盖原书。请定期导出备份，尤其是更换浏览器、移动文件、清理缓存之前。</p>`)
+}
+function download(action){
+ const json=action==='json',single=action==='chapterMD';
+ const text=json?JSON.stringify({format:'shanhe/1',book:b},null,2):single?c.body:'# '+b.title+'\n\n'+b.chapters.map((x,j)=>'## 第'+D.cn(j+1)+'章　'+x.title+'\n\n'+x.body).join('\n\n');
+ const link=document.createElement('a');link.download=((single?c.title:b.title)||'书稿').replace(/[\\/:*?"<>|]/g,'_')+(json?'-'+new Date().toISOString().slice(0,10)+'.json':single?'.txt':'.md');
+ link.href=URL.createObjectURL(new Blob([text],{type:json?'application/json':'text/plain;charset=utf-8'}));
+ link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2500)
+}
+function guide(){
+ dialog('山河笺 · 使用指南',`<div class="prose"><h3>从一章开始</h3>点左上书封，给自己的新书取名。单击章节下方的年月，按史事的传统月序设置时间。正文自动按本书词表匹配，双击标记可查人地。选中陌生词，点“记入人地志”。<h3>留下证据</h3>点史料的“钉入本章”，即可在章笺回看。编年与舆图支持反查，地图仅示相对方位。校勘只作提示，不会改动正文。<h3>史料范围</h3>内置司马光《资治通鉴》卷 228–232 选事，原文短引参照维基文库点校本，卷文链接需联网。摘要、人物简介和写作提示为整理文字。月份为条目归档，跨月事件请看原卷。内置年号只对照 780–805 年德宗时期，未细分闰月和 805 年内改元。
+ <h3>保管书稿</h3>所有内容保存在此浏览器的本地存储。Ctrl + S 保存，Ctrl + K 搜索，Esc 退出专注。请另存 JSON 备份，尤其在更换打开方式之前。</div>`)
+}
+
+
+function error(msg){
+ if(!modal.open)return notify(msg);
+ let el=$('problem');if(!el){el=document.createElement('div');el.id='problem';$('form').prepend(el)}
+ el.textContent=msg;
+}
+function deleteAsk(label,fn){
+ dialog('确认删除',`删除「${esc(label)}」后无法撤销。建议先导出备份。`,()=>{fn();refresh()},'确认删除')
+}
+function focusMode(){
+ focused=!focused;document.body.classList.toggle('focus',focused);
+ const f=document.querySelector('[data-a=focus]');f.title=focused?'退出专注':'专注写作';f.setAttribute('aria-label',f.title);
+ $('body').focus();mirror()
+}
+function handle(a,k){
+ switch(a){
+ case 'nav':close();go(k);break;
+ case 'new':close();newChapter();break;
+ case 'books':books();break;
+ case 'book':state.active=k;spot='ca';side='evidence';close();sync();save();go('write');break;
+ case 'rename':dialog('修改书名',field('书名',inp('name',b.title,'maxlength="120" required')),f=>{let name=f.get('name').trim();if(!name)throw Error('请输入书名');b.title=name;refresh()});break;
+ case 'chapters':dialog('章节目录',chapterList()+btn('new',I('plus')+'新建章节','textbtn'));break;
+ case 'chapter':close();jump(k);break;
+ case 'date':dialog('本章时间',dateSelect(c.date)+'<p class="fine">按传统月序标记，不作公历月份换算。调整后，相关史料和校勘提示会随之更新。</p>',f=>{c.date=dateRead(f);refresh()});break;
+ case 'manage':manage();break;
+ case 'move':{let j=b.chapters.indexOf(c);b.chapters.splice(j,1);b.chapters.splice(j+Number(k),0,c);refresh();break}
+ case 'duplicate':{let x=structuredClone(c);x.id=D.id();x.title=(c.title.slice(0,145)+' 副本');x.status='草稿';b.chapters.splice(b.chapters.indexOf(c)+1,0,x);close();jump(x.id);break}
+ case 'remove':if(b.chapters.length>1)deleteAsk(c.title||'未命名章节',()=>{b.chapters.splice(b.chapters.indexOf(c),1);b.active=b.chapters[0].id});break;
+ case 'close':close();break;
+ case 'back':previous();break;
+ case 'entity':detail(k);break;
+ case 'term':termForm(k);break;
+ case 'dropTerm':deleteAsk(one(b.terms,k).name,()=>{b.terms=b.terms.filter(x=>x.id!==k);if(spot===k)spot='ca'});break;
+ case 'capture':termForm('',getSelected().slice(0,50));break;
+ case 'lookup':{const t=inside();if(t)detail(t.id);else search(getSelected().slice(0,100));break}
+ case 'locate':{let [id,start,end]=k.split(':');close();jump(id);selectRange(+start,+end);break}
+ case 'range':selectRange(...k.split(':').map(Number));break;
+ case 'expand':spot=k;close();go('map');break;
+ case 'spot':{let g=document.querySelector('.geoframe'),x=g.scrollLeft,y=g.scrollTop;spot=k;results();g=document.querySelector('.geoframe');g.scrollLeft=x;g.scrollTop=y;break}
+ case 'zoom':{big=k==='0'?1:Math.max(1,Math.min(3,big+.5*Number(k)));results();document.querySelector('.point.current')?.scrollIntoView({block:'nearest',inline:'center'});break}
+ case 'type':type=k;results();break;
+ case 'side':side=k;context();$('context').scrollTop=0;break;
+ case 'aside':$('right').classList.toggle('open');break;
+ case 'source':source(k);break;
+ case 'passage':{
+   let [id,start,end]=k.split(':');source(id);
+   const text=one(sources,id).body;
+   const prose=modal.querySelector('.prose');
+   prose.innerHTML=esc(text.slice(0,+start))+'<strong id="targetWord">'+esc(text.slice(+start,+end))+'</strong>'+esc(text.slice(+end));
+   $('targetWord').scrollIntoView({block:'center'});break;
+ }
+ case 'addsource':case 'editSource':sourceForm(k);break;
+ case 'dropSource':deleteAsk(one(b.sources,k).title,()=>{b.sources=b.sources.filter(x=>x.id!==k);for(const x of b.chapters)x.pins=x.pins.filter(z=>z!==k)});break;
+ case 'pin':c.pins=c.pins.includes(k)?c.pins.filter(x=>x!==k):[...c.pins,k];save();if(tab==='write')context();else results();source(k);break;
+ case 'append':{const s=one(sources,k);c.note+=(c.note?'\n\n':'')+'【'+sourceName(s)+' · '+s.title+'】\n'+(s.quote?'「'+s.quote+'」\n':'')+(s.vol?'摘要：':'')+s.body;side='notes';save();close();go('write');$('right').classList.add('open');$('note').scrollTop=$('note').scrollHeight;break}
+ case 'setDate':c.date=one(sources,k).date;save();close();go('write');break;
+ case 'search':search();break;
+ case 'size':dialog('正文字号','<div class="modalTools">'+[16,18,20,22,24].map(v=>btn('font',v+' px',scale===v?'primary':'stroke',v)).join('')+'</div>');break;
+ case 'font':scale=Number(k);$('editor').style.setProperty('--size',scale+'px');close();mirror();break;
+ case 'focus':focusMode();break;
+ case 'toggle':mark=!mark;document.querySelector('[data-a=toggle]').classList.toggle('enabled',mark);$('highlight').innerHTML=mark?marked(c.body,hits)+'\n':'';mirror();break;
+ case 'guide':guide();break;
+ case 'backup':backup();break;
+ case 'json':case 'md':case 'chapterMD':download(a);break;
+ case 'import':$('restore').click();break;
+ case 'readtxt':$('txt').click();break;
+ }
+}
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-a]');if(!button)return;
+ try{handle(button.dataset.a,button.dataset.k)}catch(err){error(err.message);console.error(err)}
+});
+modal.addEventListener('cancel',e=>{e.preventDefault();close()});
+modal.addEventListener('submit',e=>{e.preventDefault();try{actionSave?.(new FormData(e.target))}catch(err){error(err.message)}});
+document.addEventListener('input',e=>{
+ const v=e.target.value;
+ switch(e.target.id){
+ case 'title':c.title=v;$('chapters').innerHTML=chapterList();save();break;
+ case 'note':c.note=v;save();break;
+ case 'body':c.body=v;save();update();break;
+ case 'filter':filter=v;results();break;
+ case 'query':searchResults(v);break;
+ }
+});
+document.addEventListener('change',async e=>{
+ const el=e.target;
+ if(el.id==='status'){c.status=el.value;save();show()}
+ if(el.id==='year'){year=Number(el.value);results()}
+ if(!['restore','txt'].includes(el.id)||!el.files[0])return;
+ const file=el.files[0];el.value='';
+ try{
+  if(el.id==='txt'){
+   if(file.size>1000000)throw Error('文本超过 1 MB，请按卷拆分。');
+   const data=await file.text();$('excerpt').value=data;
+   const title=$('form').elements.namedItem('title');if(!title.value)title.value=file.name.slice(0,180);return;
+  }
+  if(file.size>20000000)throw Error('备份超过本版本 20 MB 的单文件限制。');
+  let p=JSON.parse(await file.text());
+  if(p.format!=='shanhe/1')throw Error('请选择山河笺 JSON 备份。');
+  const x=D.validate(p.book);x.id=D.id();x.title=x.title.slice(0,114)+' · 导入';addBook(x);
+  if(!failed)notify('已导入为独立副本');
+ }catch(err){error(err instanceof SyntaxError?'无法解析 JSON 备份。':err.message)}
+});
+document.addEventListener('keydown',e=>{
+ if(e.isComposing)return;
+ if(e.key==='Escape'&&!modal.open&&tab==='write'){if($('right').classList.contains('open'))$('right').classList.remove('open');else if(focused)focusMode()}
+ if(!modal.open&&(e.ctrlKey||e.metaKey)){
+   if(e.key.toLowerCase()==='k'){e.preventDefault();search()}
+   if(e.key.toLowerCase()==='s'){e.preventDefault();save();notify(failed?'保存失败，请导出 JSON 备份。':'已保存到本机浏览器')}
+ }
+});
+const lengths=new WeakMap();
+load();show();
+if(failed)notify('未能读取本地存储，请勿覆盖原数据，先检查浏览器权限。');
+})();
+</script>
+</body>
+</html>
