@@ -1,0 +1,8 @@
+{
+  "name":"shanhe-jian",
+  "version":"0.1.0",
+  "private":true,
+  "description":"中唐历史小说写作与史料考据工作台",
+  "scripts":{"build":"node build.cjs","test":"node --test tests/*.test.cjs","start":"node serve.cjs"},
+  "engines":{"node":">=20"}
+}
